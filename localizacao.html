@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Localização - Academia Force</title>
+  <link rel="stylesheet" href="./src/css/localizacao.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="./src/css/responsive.css">
+</head>
+
+<body>
+  <header class="cabecalho">
+    <div class="logo">
+      <img src="./src/img/logo-loja.png" alt="Logo da Academia Force">
+    </div>
+    <nav class="menu">
+      <a href="index.html">Início</a>
+      <a href="./matricula.html">Cadastro</a>
+      <a href="./localizacao.html" class="ativo">Localização</a>
+    </nav>
+  </header>
+
+  <main class="secao-localizacao">
+    <div class="conteudo-localizacao">
+
+      <div class="bloco-mapa-info">
+        <h2 class="titulo-principal"><i class="fas fa-map-marker-alt"></i> Visite Nossa Unidade</h2>
+        <p class="subtitulo">Venha treinar em um espaço moderno, com estrutura completa e o ambiente ideal para alcançar
+          seus objetivos.</p>
+
+        <div class="caixa-mapa">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7333.77270305146!2d-45.8527705!3d-22.3634675!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94cb976ce6ce37d7%3A0xc365c077236f16f7!2sEscola%20Estadual%20C%C3%B4nego%20Jos%C3%A9%20Eug%C3%AAnio%20De%20Faria!5e0!3m2!1spt-BR!2sbr!4v1730432900000!5m2!1spt-BR!2sbr"
+            allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+
+        <div class="informacoes-endereco">
+          <div class="cartao-endereco-novo">
+            <h3><i class="fas fa-map-marker-alt"></i> Endereço</h3>
+            <p id="endereco-texto">
+              Rua Anardino De Paula Cândido, 80 - Santo Antônio, Cachoeira de Minas - MG, 37545-000
+            </p>
+            <div class="grupo-botoes-mapa">
+              <a href="https://maps.app.goo.gl/MtKVPaZm5tk7jbPP6"><button class="botao-mapa" onclick="abrirRota()">
+                  <i class="fab fa-google"></i> Google Maps
+                </button>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="container-botao-instagram">
+          <a href="https://www.instagram.com/forceacademy_/"><button class="botao-instagram" onclick="abrirInstagram()">
+              Ver no Instagram
+              <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="Instagram">
+            </button></a>
+        </div>
+  </main>
+
+  <footer class="rodape">
+    <p>© 2025 Academia Force — Todos os direitos reservados. Feito com Força e Dedicação.</p>
+  </footer>
+
+  <script src="./src/js/painel.js"></script>
+</body>
+
+</html>

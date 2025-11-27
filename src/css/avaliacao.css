@@ -1,0 +1,240 @@
+/* --- Configurações Globais (Tema Dark) --- */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #121212; /* Fundo escuro (carvão) */
+    color: #f1f5f9; /* Texto claro */
+    margin: 0;
+    height: 100vh;
+    overflow: hidden; 
+}
+
+/*
+===================================================================
+== Layout de 2 Colunas (Flexbox)
+===================================================================
+*/
+
+.layout-principal {
+    display: flex;
+    height: 100vh;
+}
+
+/* --- COLUNA ESQUERDA (FORMULÁRIO) --- */
+.coluna-esquerda {
+    flex: 0 0 40%;
+    min-width: 450px;
+    background-color: #1e1e1e; /* Fundo do formulário (pouco mais claro) */
+    padding: 40px;
+    box-shadow: 5px 0 20px rgba(0, 0, 0, 0.3); /* Sombra mais forte */
+    z-index: 10;
+    overflow-y: auto; 
+    box-sizing: border-box;
+}
+
+/* --- COLUNA DIREITA (RESULTADOS) --- */
+.coluna-direita {
+    flex: 1; 
+    overflow-y: auto; 
+    padding: 40px;
+    box-sizing: border-box;
+}
+
+/* --- Estilo do Cartão do Formulário --- */
+.cartao-formulario h2 {
+    text-align: center;
+    color: #ffffff; /* Título branco */
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.cartao-formulario p {
+    text-align: center;
+    color: #aaa; /* Subtítulo cinza claro */
+    margin-bottom: 30px;
+    font-size: 16px;
+}
+
+/* --- Estilo dos Campos do Formulário --- */
+.grupo-formulario {
+    margin-bottom: 22px;
+}
+
+.etiqueta {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #ccc; /* Etiqueta cinza claro */
+}
+
+.entrada-texto,
+.area-texto {
+    width: 100%;
+    padding: 14px;
+    background-color: #2b2b2b; /* Fundo do campo escuro */
+    border: 1px solid #444; /* Borda escura */
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-size: 16px;
+    color: #f1f5f9; /* Texto do input claro */
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.entrada-texto:focus,
+.area-texto:focus {
+    outline: none;
+    border-color: #408ae0; /* Destaque DOURADO no foco */
+    background-color: #333;
+    box-shadow: 0 0 0 2px #408ae0; /* Sombra DOURADA */
+}
+
+.area-texto {
+    resize: vertical;
+    min-height: 100px;
+}
+
+/* --- Estilização das Estrelas --- */
+.avaliacao-estrelas {
+    display: flex;
+    flex-direction: row-reverse; 
+    justify-content: flex-end;
+}
+
+.estrela-radio {
+    display: none; 
+}
+
+.estrela-visual {
+    font-size: 2.5rem;
+    color: #444; /* Estrela inativa (cinza escuro) */
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+/* A cor DOURADA (##408ae0) já estava perfeita para o tema */
+.avaliacao-estrelas:hover .estrela-visual { color: #408ae0; }
+.avaliacao-estrelas .estrela-visual:hover ~ .estrela-visual { color: #444; }
+.estrela-radio:checked ~ .estrela-visual { color: #408ae0; }
+
+/* --- Botão de Envio --- */
+.botao-enviar {
+    width: 100%;
+    padding: 16px;
+    /* Gradiente DOURADO */
+    background: linear-gradient(90deg, #408ae0, #408ae0);
+    color: #121212; /* Texto escuro para contrastar com o dourado */
+    border: none;
+    border-radius: 6px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.botao-enviar:hover {
+    opacity: 0.9;
+    box-shadow: 0 4px 12px #408ae0; /* Sombra DOURADA */
+}
+
+/*
+===================================================================
+== ESTILO DAS CARTAS DE RESULTADO (COLUNA DIREITA)
+===================================================================
+*/
+
+.secao-titulo-resultados h3 {
+    color: #408ae0; /* Título DOURADO */
+    border-bottom: 2px solid #333; /* Borda cinza escura */
+    padding-bottom: 10px;
+    font-size: 1.8rem;
+    margin-top: 0;
+    margin-bottom: 25px;
+}
+
+/* O CONTAINER DAS CARTAS (GRID) */
+.container-resultados {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
+}
+
+/* A CARTA DE AVALIAÇÃO */
+.cartao-resultado {
+    background-color: #1e1e1e; /* Fundo da carta (mesmo da coluna esquerda) */
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2); 
+    padding: 24px;
+    border-left: 6px solid #408ae0; /* Borda DOURADA */
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+}
+
+.titulo-resultado {
+    margin: 0 0 10px 0;
+    color: #ffffff; /* Nome em branco */
+    font-size: 1.5rem;
+}
+
+.estrelas-resultado {
+    font-size: 1.3rem;
+    color: #408ae0; /* Cor DOURADA (perfeito) */
+    margin-bottom: 15px;
+}
+
+.opiniao-resultado {
+    color: #ccc; /* Texto da opinião cinza claro */
+    font-style: italic;
+    line-height: 1.6;
+    margin: 0;
+    quotes: "“" "”";
+    flex-grow: 1; 
+}
+.opiniao-resultado::before { content: open-quote; }
+.opiniao-resultado::after { content: close-quote; }
+
+/* ANIMAÇÃO (Apenas para cartas novas) */
+.cartao-animado {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: aparecer 0.5s ease-out forwards;
+}
+
+@keyframes aparecer {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/*
+===================================================================
+== AJUSTE PARA TELAS MENORES (RESPONSIVIDADE)
+===================================================================
+*/
+/* @media (max-width: 1000px) {
+    body {
+        height: auto;
+        overflow: auto;
+    }
+    
+    .layout-principal {
+        flex-direction: column;
+        height: auto;
+    }
+
+    .coluna-esquerda {
+        min-width: 0;
+        flex-basis: auto;
+        width: 100%;
+        box-shadow: none;
+        padding: 30px;
+        order: 1;
+    }
+
+    .coluna-direita {
+        flex-basis: auto;
+        padding: 30px;
+        order: 2;
+    }
+} */

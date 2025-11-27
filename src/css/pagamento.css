@@ -1,0 +1,209 @@
+/* ==================================
+   ESTILOS DA PÁGINA DE PAGAMENTO
+   ================================== */
+
+.container-pagamento {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 0 5%;
+  color: #fff;
+}
+
+#conteudo-checkout h1 {
+  text-align: center;
+  color: #304F88;
+  margin-bottom: 30px;
+}
+
+/* Layout principal (2 colunas) */
+#form-pagamento {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+
+.secao-checkout {
+  background: #111;
+  padding: 25px;
+  border-radius: 12px;
+  border: 1px solid #333;
+}
+
+.secao-checkout h2 {
+  margin-top: 0;
+  border-bottom: 2px solid #304F88;
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+}
+
+/* Estilos de Formulário */
+.form-grupo {
+  margin-bottom: 20px;
+}
+
+.form-grupo label {
+  display: block;
+  margin-bottom: 8px;
+  color: #ccc;
+  font-weight: 500;
+}
+
+.form-grupo input {
+  width: 100%;
+  padding: 12px;
+  background: #222;
+  border: 1px solid #444;
+  border-radius: 6px;
+  color: #fff;
+  font-size: 1em;
+}
+
+.form-grupo input:focus {
+  outline: none;
+  border-color: #304F88;
+  box-shadow: 0 0 5px #304F88;
+}
+
+.form-grupo-inline {
+  display: flex;
+  gap: 20px;
+}
+
+.form-grupo-inline .form-grupo {
+  flex: 1; /* Ocupa espaço igual */
+}
+
+.erro-validacao {
+  color: #ff4c4c;
+  font-size: 0.9em;
+  display: block;
+  min-height: 15px;
+  margin-top: 5px;
+}
+
+/* Total */
+.total-pagamento {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.5em;
+  font-weight: bold;
+  padding: 15px;
+  background: #000;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+/* Abas de Pagamento */
+.opcoes-pagamento {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.opcao-btn {
+  flex: 1;
+  padding: 12px 10px;
+  font-size: 1em;
+  font-weight: 500;
+  background: #222;
+  color: #ccc;
+  border: 2px solid #444;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.opcao-btn:hover {
+  background: #333;
+}
+
+.opcao-btn.active {
+  background: #304F88;
+  color: #fff;
+  border-color: #304F88;
+}
+
+/* Conteúdo das Abas */
+.aba-pagamento {
+  display: none; /* Oculto por padrão */
+  border: 1px solid #333;
+  padding: 20px;
+  border-radius: 8px;
+  background: #000;
+}
+
+.aba-pagamento.active {
+  display: block; /* Visível quando ativo */
+}
+
+.aba-pagamento h3 {
+  margin-top: 0;
+}
+
+.qr-code {
+  display: block;
+  max-width: 200px;
+  margin: 15px auto;
+  border: 5px solid #fff;
+  border-radius: 8px;
+}
+
+.aba-pagamento input[readonly] {
+  background: #222;
+  text-align: center;
+  font-size: 0.9em;
+  cursor: default;
+  margin-bottom: 20px;
+}
+
+/* Botão de Confirmar */
+.btn-confirmar {
+  width: 100%;
+  background: #304F88;
+  color: white;
+  border: none;
+  padding: 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1.1em;
+  transition: 0.3s;
+  text-decoration: none;
+  text-align: center;
+  display: inline-block; /* Para o <a> da tela de sucesso */
+}
+
+.btn-confirmar:hover {
+  background: #4669b2;
+}
+
+.btn-confirmar:disabled {
+  background: #555;
+  cursor: not-allowed;
+}
+.qrcode{
+    display: grid;
+    place-items: center;
+    height: 20vh;
+}
+
+
+#mensagem-sucesso {
+  display: none; /* Oculto por padrão */
+  text-align: center;
+  background: #111;
+  border: 2px solid #304F88;
+  padding: 40px;
+  border-radius: 12px;
+  max-width: 600px;
+  margin: 40px auto;
+}
+
+#mensagem-sucesso h2 {
+  color: #304F88;
+  font-size: 2.5em;
+  margin-top: 0;
+}
+
+
+

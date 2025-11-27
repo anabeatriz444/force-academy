@@ -1,0 +1,319 @@
+/* ===== RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ===== VARIÁVEIS ===== */
+:root {
+  --azul: #1e3a8a; /* Azul Principal */
+  --azul-escuro: #162e6d; /* Azul para Footer/Destaque */
+  --cinza-escuro-fundo: #000000; /* NOVO: Fundo do Conteúdo Principal (Preto Sólido) */
+  --texto-claro: #f0f0f0; /* Cor do Texto no Fundo Escuro */
+  --branco: #fff;
+  --azul-destaque-solido: #3498db; /* NOVO: Azul de Destaque Sólido (Não-Neon) */
+  --sombra-dura: 0 5px 25px rgba(0, 0, 0, 0.7); 
+}
+
+/* ===== BODY ===== */
+body {
+  font-family: "Poppins", sans-serif;
+  color: var(--texto-claro); 
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  /* Fundo preto sólido */
+  background: var(--cinza-escuro-fundo); 
+}
+
+/* ===== CABEÇALHO ===== */
+.cabecalho {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--azul-escuro); 
+  padding: 15px 50px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+.logo img {
+  filter: brightness(1.2); 
+  width: 160px;
+  height: auto;
+  transition: transform 0.3s ease;
+}
+
+.logo img:hover {
+  transform: scale(1.05) rotate(-1deg);
+}
+
+.menu a {
+  color: var(--texto-claro);
+  text-decoration: none;
+  margin-left: 25px;
+  font-weight: 600;
+  position: relative;
+  transition: color 0.3s ease, transform 0.2s ease;
+  letter-spacing: 0.5px;
+}
+
+.menu a:hover,
+.menu a.ativo {
+  color: var(--azul-destaque-solido); /* Azul de Destaque */
+  transform: translateY(-2px);
+}
+
+.menu a.ativo::after {
+  content: "";
+  display: block;
+  height: 3px;
+  background: var(--azul-destaque-solido);
+  margin-top: 4px;
+  border-radius: 2px;
+}
+
+/* ===== SEÇÃO LOCALIZAÇÃO (Principal) ===== */
+.secao-localizacao {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 80px 20px;
+}
+
+.conteudo-localizacao {
+  background: var(--cinza-escuro-fundo); /* Fundo Preto */
+  padding: 40px;
+  border-radius: 12px;
+  max-width: 1200px;
+  width: 100%;
+  box-shadow: 0 0 30px rgba(52, 152, 219, 0.25); /* Sutil brilho azul */
+  animation: fadeIn 0.8s ease;
+  display: flex;
+  gap: 30px;
+  border: 1px solid #222; /* Borda sutil */
+}
+
+.bloco-mapa-info {
+  flex: 2;
+}
+
+.bloco-carta-academia {
+  flex: 1;
+  /* Gradiente com mais contraste escuro */
+  background: linear-gradient(145deg, #2c3e50, var(--azul-escuro)); /* Tons de azul escuro */
+  color: var(--texto-claro);
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.7);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+  border: 4px solid var(--azul-destaque-solido); /* Borda Azul */
+}
+
+.bloco-carta-academia h2 {
+  color: var(--azul-destaque-solido); /* Destaque Azul */
+  font-size: 24px;
+  text-align: left;
+  margin-bottom: 15px;
+  border-bottom: 2px solid rgba(52, 152, 219, 0.5);
+  padding-bottom: 5px;
+}
+
+.bloco-carta-academia p {
+  color: #c9c9c9;
+  text-align: left;
+  font-size: 15px;
+  line-height: 1.6;
+  margin-bottom: 0;
+}
+
+/* Títulos e textos dentro do bloco principal */
+.conteudo-localizacao h2.titulo-principal {
+  color: var(--azul-destaque-solido); /* Destaque Azul */
+  font-size: 32px;
+  text-align: center;
+  margin-bottom: 10px;
+  font-weight: 800;
+}
+
+.conteudo-localizacao p.subtitulo {
+  text-align: center;
+  color: #aaaaaa;
+  margin-bottom: 30px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* ===== MAPA ===== */
+.caixa-mapa {
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 25px;
+  box-shadow: 0 0 15px rgba(52, 152, 219, 0.15); /* Sutil brilho no mapa */
+  transition: transform 0.3s ease;
+  border: 3px solid var(--azul);
+}
+
+.caixa-mapa:hover {
+  transform: translateY(-5px);
+}
+
+.caixa-mapa iframe {
+  width: 100%;
+  height: 380px;
+  border: none;
+  filter: grayscale(0.2) invert(0.05); /* Escurece um pouco o mapa */
+}
+
+/* =====================================================
+== INÍCIO DOS NOVOS ESTILOS (Fotos 1 e 2) ==
+=====================================================
+*/
+
+/* O container que centraliza o card (substitui o .informacoes-endereco) */
+.informacoes-endereco {
+  text-align: left; /* Reseta o 'center' anterior */
+  margin-top: 20px;
+}
+
+/* O card branco da Foto 1 */
+.cartao-endereco-novo {
+  background-color: var(--branco);
+  border-radius: 16px;
+  padding: 24px;
+  max-width: 500px; /* Limita a largura do card */
+  margin: 0 auto; /* Centraliza o card */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Título "Endereço" (azul) */
+.cartao-endereco-novo h3 {
+  color: #1a73e8; /* Azul Google */
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+}
+
+/* Ícone de pino */
+.cartao-endereco-novo h3 i {
+  font-size: 20px;
+  margin-right: 10px;
+}
+
+/* Texto do endereço (preto) */
+.cartao-endereco-novo p {
+  color: #333; /* Cor do texto escura */
+  font-size: 16px;
+  line-height: 1.6;
+  margin-bottom: 20px;
+  font-weight: 400;
+}
+
+/* Container dos 3 botões */
+.grupo-botoes-mapa {
+  display: flex;
+  gap: 10px;
+}
+
+/* Estilo dos 3 botões (Copiar, Google, Waze) */
+.botao-mapa {
+  flex: 1;
+  background-color: #f1f3f4; /* Cinza claro */
+  color: #3c4043; /* Texto escuro */
+  border: 1px solid #dadce0;
+  border-radius: 20px; /* Bem arredondado */
+  padding: 10px 15px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background-color 0.2s, box-shadow 0.2s;
+}
+
+.botao-mapa:hover {
+  background-color: #e8eaed;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.botao-mapa i {
+  font-size: 16px;
+}
+
+/* Botão de Instagram (Foto 2) */
+.container-botao-instagram {
+  text-align: center;
+  margin-top: 30px;
+}
+
+.botao-instagram {
+  background-color: transparent;
+  border: 2px solid #e1306c; /* Cor principal do Instagram */
+  color: #e1306c;
+  border-radius: 30px;
+  padding: 12px 30px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.botao-instagram:hover {
+  background-color: rgba(225, 48, 108, 0.1);
+  transform: translateY(-3px);
+  box-shadow: 0 4px 10px rgba(225, 48, 108, 0.3);
+}
+
+.botao-instagram img {
+  width: 20px;
+  height: 20px;
+}
+
+
+/* ===== RODAPÉ ===== */
+.rodape {
+  background: var(--azul-escuro);
+  color: var(--azul-destaque-solido);
+  text-align: center;
+  padding: 25px;
+  font-size: 14px;
+  margin-top: auto;
+  border-top: 5px solid var(--azul-destaque-solido);
+}
+
+/* ===== ANIMAÇÃO E RESPONSIVO (Sem alteração) ===== */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsividade (Ajuste para o card novo) */
+@media (max-width: 900px) {
+  .conteudo-localizacao {
+    flex-direction: column;
+    padding: 20px;
+  }
+  
+  .caixa-mapa iframe {
+    height: 300px;
+  }
+  
+  .cartao-endereco-novo {
+    max-width: 100%;
+  }
+
+  .grupo-botoes-mapa {
+    flex-direction: column;
+  }
+}

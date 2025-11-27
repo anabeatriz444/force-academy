@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avaliação - Force Academy</title>
+    <link rel="stylesheet" href="./src/css/avaliacao.css">
+    <link rel="stylesheet" href="./src/css/responsive.css">
+</head>
+<body>
+
+    <div class="layout-principal">
+
+        <div class="coluna-esquerda">
+            <div class="cartao-formulario">
+                <h2>Deixe sua Avaliação</h2>
+                <p>Conte-nos sobre sua experiência na Force Academy.</p>
+                
+                <form id="formulario-avaliacao" class="formulario-avaliacao">
+                    
+                    <div class="grupo-formulario">
+                        <label for="nome" class="etiqueta">Seu Nome:</label>
+                        <input type="text" id="nome" class="entrada-texto" placeholder="Digite seu nome completo" required>
+                    </div>
+                    
+                    <div class="grupo-formulario">
+                        <label for="opiniao" class="etiqueta">Sua Opinião:</label>
+                        <textarea id="opiniao" class="area-texto" rows="5" placeholder="O que você achou da academia?" required></textarea>
+                    </div>
+                    
+                    <div class="grupo-formulario">
+                        <label class="etiqueta">Sua Nota:</label>
+                        <div class="avaliacao-estrelas">
+                            <input type="radio" id="estrela5" name="avaliacao" value="5" class="estrela-radio"><label for="estrela5" class="estrela-visual">&#9733;</label>
+                            <input type="radio" id="estrela4" name="avaliacao" value="4" class="estrela-radio"><label for="estrela4" class="estrela-visual">&#9733;</label>
+                            <input type="radio" id="estrela3" name="avaliacao" value="3" class="estrela-radio"><label for="estrela3" class="estrela-visual">&#9733;</label>
+                            <input type="radio" id="estrela2" name="avaliacao" value="2" class="estrela-radio"><label for="estrela2" class="estrela-visual">&#9733;</label>
+                            <input type="radio" id="estrela1" name="avaliacao" value="1" class="estrela-radio" required><label for="estrela1" class="estrela-visual">&#9733;</label>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="botao-enviar">Enviar Avaliação</button>
+                </form>
+            </div>
+        </div> 
+        
+        <div class="coluna-direita">
+            
+            <div class="secao-titulo-resultados">
+                <h3>Avaliações Recentes</h3>
+            </div>
+    
+            <div id="container-resultados" class="container-resultados">
+                
+                <div class="cartao-resultado">
+                    <h4 class="titulo-resultado">Maria Isabelly</h4>
+                    <p class="estrelas-resultado">★★★★☆</p> 
+                    <p class="opiniao-resultado">O equipamento é impecável, sempre limpo e de última geração.A única ressalva é o preço, que é bem salgado, e a lotação nos horários de pico (18h-20h). Às vezes é preciso esperar para usar os equipamentos de cardio. Fora isso, o serviço é muito bom.</p>
+                </div>
+    
+                <div class="cartao-resultado">
+                    <h4 class="titulo-resultado">Ana Cecília</h4>
+                    <p class="estrelas-resultado">★★★★★</p>
+                    <p class="opiniao-resultado">A Force Academy é mais do que uma academia, é uma comunidade. Entrei totalmente fora de forma e fui super bem acolhido, tanto pelos instrutores quanto pelos outros alunos.</p>
+                </div>
+    
+                <div class="cartao-resultado">
+                    <h4 class="titulo-resultado">Ana Júlia</h4>
+                    <p class="estrelas-resultado">★★★★★</p>
+                    <p class="opiniao-resultado">Adoro as aulas de funcional! O professor é ótimo e consegue adaptar o treino para todos os níveis. Só gostaria que tivessem mais horários de aulas coletivas pela manhã.</p>
+                </div>
+
+                <div class="cartao-resultado">
+                    <h4 class="titulo-resultado">Lucimara</h4>
+                    <p class="estrelas-resultado">★★★☆☆</p>
+                    <p class="opiniao-resultado">A infraestrutura da academia é boa, mas o ambiente da musculação é muito desagradável. Parece que não existe um código de vestimenta. Muitos homens treinam sem camisa, deixando suor por todos os equipamentos, o que é anti-higiênico. Além disso, parece uma competição de quem usa a roupa mais 'influencer', com tops minúsculos e shorts que mal cobrem o necessário. É constrangedor e tira o foco do treino.</p>
+                </div>
+
+                <div class="cartao-resultado">
+                    <h4 class="titulo-resultado">Paulo de Rosa</h4>
+                    <p class="estrelas-resultado">★★★★☆</p>
+                    <p class="opiniao-resultado">Gosto muito da Force Academy. A variedade de aulas é fantástica, especialmente as de alta intensidade (HIIT) e o espaço de treino funcional. Os equipamentos são modernos e a academia é bem limpa. Os instrutores das aulas em grupo são muito motivadores. Só não dou 5 estrelas porque os horários de pico (depois das 18h) são muito complicados; a área de musculação fica lotada.</p>
+                </div>
+
+                <div class="cartao-resultado">
+                    <h4 class="titulo-resultado">Daniel Pereira</h4>
+                    <p class="estrelas-resultado">★☆☆☆☆</p>
+                    <p class="opiniao-resultado">Experiência terrível. O preço é de academia de luxo, mas o serviço é de quinta categoria. O ar condicionado na sala de musculação está quebrado há semanas e eles não consertam. Os equipamentos estão sempre sujos, falta álcool para limpeza e os pesos nunca estão organizados. Os instrutores vivem no celular ou conversando na recepção. Tentei reclamar na gerência sobre uma cobrança duplicada e fui tratado com total descaso. Não recomendo a ninguém, pura propaganda enganosa.</p>
+                </div>
+</div> 
+    </div> 
+</div> 
+<script src="./js/painel.js"></script> </body>
+</html>
+</body>
+</html>

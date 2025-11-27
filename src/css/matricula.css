@@ -1,0 +1,412 @@
+/* Importação da Nova Fonte */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* Paleta de Cores */
+  --azul-forca: #1e3a8a; /* Azul Escuro Elegante */
+  --azul-claro: #3b82f6; /* Azul Primário para Destaque */
+  --cor-sucesso: #10b981; /* Verde moderno */
+  --cor-erro: #ef4444; /* Vermelho moderno */
+  --cor-texto-claro: #f1f5f9;
+
+  /* Glassmorphism & Fundo */
+  --fundo-gradiente: linear-gradient(135deg, #1e3a8a 0%, #0c1a40 100%); /* Gradiente mais profundo */
+  --fundo-glass: rgba(255, 255, 255, 0.03); /* Fundo mais transparente */
+  --borda-glass: rgba(255, 255, 255, 0.1); /* Borda mais sutil */
+  --sombra-escura: rgba(0, 0, 0, 0.4); 
+}
+
+body {
+  font-family: 'Roboto', sans-serif;
+  background-color: #0d1a2f; 
+  color: var(--cor-texto-claro);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* --- HEADER --- */
+.header-minimalista {
+  background-color: var(--azul-forca);
+  padding: 15px 50px;
+  box-shadow: 0 4px 10px var(--sombra-escura);
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+}
+
+.logo {
+  width: 120px; 
+  height: auto;
+  margin-right: 15px;
+}
+
+.titulo-header {
+  font-size: 1.6rem;
+  font-weight: 900; 
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+
+/* --- MAIN & GLASSMORPHISM BASE --- */
+.main-glassmorphism {
+  flex-grow: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 20px;
+  position: relative;
+  background: var(--fundo-gradiente); 
+  overflow: hidden;
+}
+
+/* Esferas Decorativas para Profundidade (Apenas para efeito visual de fundo) */
+.esfera-decorativa {
+  position: absolute;
+  opacity: 0.2;
+  border-radius: 50%;
+  filter: blur(100px); 
+}
+
+.esfera-1 {
+  width: 250px;
+  height: 250px;
+  top: 10%;
+  left: 5%;
+  background: #00bcd4;
+  animation: flutuar 15s ease-in-out infinite alternate;
+}
+
+.esfera-2 {
+  width: 350px;
+  height: 350px;
+  bottom: 10%;
+  right: 8%;
+  background: #ff7043; 
+  animation: flutuar 18s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes flutuar {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(30px, 40px) scale(1.05); }
+}
+
+
+/* Painel Glassmorphism (O Contêiner Principal) */
+.painel-glass {
+  background: var(--fundo-glass);
+  backdrop-filter: blur(15px); 
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid var(--borda-glass);
+  box-shadow: 0 10px 40px var(--sombra-escura);
+  
+  padding: 35px 45px;
+  border-radius: 25px; 
+  max-width: 580px;
+  width: 100%;
+  text-align: center;
+  z-index: 10;
+  animation: aparecer 0.8s ease-out;
+}
+
+@keyframes aparecer {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.titulo-painel {
+  color: var(--cor-texto-claro);
+  font-size: 2rem;
+  margin-bottom: 5px;
+  font-weight: 700;
+}
+
+.subtitulo-painel {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 1rem;
+  margin-bottom: 30px;
+  font-weight: 300;
+}
+
+/* --- STEPPER (Indicador de Progresso) --- */
+.progresso-stepper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+    position: relative;
+    padding: 0 10px;
+}
+
+.progresso-stepper .linha {
+    position: absolute;
+    top: 50%;
+    left: 10%;
+    right: 10%;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.2);
+    z-index: 1;
+    transform: translateY(-50%);
+}
+
+.progresso-stepper .step {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #4b5563; /* Cinza Desativado */
+    color: var(--cor-texto-claro);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 700;
+    font-size: 1.2rem;
+    z-index: 2; 
+    transition: background 0.3s, box-shadow 0.3s;
+    position: relative;
+    cursor: default;
+}
+
+.progresso-stepper .step .label {
+    position: absolute;
+    bottom: -30px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.6);
+    white-space: nowrap;
+}
+
+.progresso-stepper .step.active {
+    background: var(--azul-claro);
+    box-shadow: 0 0 10px var(--azul-claro);
+}
+
+.progresso-stepper .step.completed {
+    background: var(--cor-sucesso);
+    box-shadow: 0 0 10px var(--cor-sucesso);
+}
+
+.progresso-stepper .step.completed:after {
+    content: "\f00c"; /* Checkmark Font Awesome */
+    font-family: "Font Awesome 5 Free";
+    font-weight: 900;
+    font-size: 1.2rem;
+}
+
+.progresso-stepper .step.completed:not(.active) {
+    font-size: 0; /* Esconde o número, mas mantém o checkmark */
+}
+
+
+/* --- ETAPAS DO FORMULÁRIO --- */
+.etapa {
+    display: none;
+    animation: fadeIn 0.5s ease-out;
+}
+
+.etapa.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateX(10px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+.etapa-titulo {
+    font-size: 1.5rem;
+    color: var(--azul-claro);
+    font-weight: 500;
+    margin-bottom: 25px;
+    text-align: left;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    padding-bottom: 10px;
+}
+
+/* --- FORMULÁRIO (Campos) --- */
+.grupo-formulario {
+  text-align: left;
+  margin-bottom: 25px;
+}
+
+.grupo-formulario label {
+  display: block;
+  font-weight: 400;
+  color: var(--cor-texto-claro);
+  margin-bottom: 8px;
+  font-size: 15px;
+}
+
+.grupo-formulario label i {
+  color: var(--azul-claro);
+  margin-right: 8px;
+}
+
+.grupo-formulario input,
+.grupo-formulario select {
+  width: 100%;
+  padding: 15px 20px;
+  background: rgba(255, 255, 255, 0.08); 
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  font-size: 16px;
+  color: var(--cor-texto-claro);
+  transition: all 0.4s;
+  font-weight: 300;
+}
+
+/* Foco e Feedback */
+.grupo-formulario input:focus,
+.grupo-formulario select:focus {
+  border-color: var(--azul-claro);
+  box-shadow: 0 0 10px rgba(59, 130, 246, 0.6);
+  background: rgba(255, 255, 255, 0.15);
+  outline: none;
+}
+
+.grupo-formulario .input-success {
+    border-color: var(--cor-sucesso) !important;
+    box-shadow: 0 0 5px rgba(16, 185, 129, 0.5) !important;
+}
+
+.grupo-formulario .input-error {
+    border-color: var(--cor-erro) !important;
+    box-shadow: 0 0 5px rgba(239, 68, 68, 0.7) !important;
+}
+
+.grupo-formulario input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+  font-weight: 300;
+}
+
+/* Estilização para Select */
+.grupo-formulario select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-image: url('data:image/svg+xml;utf8,<svg fill="%233b82f6" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M7 10l5 5 5-5z"/><path d="M0 0h24v24H0z" fill="none"/></svg>');
+  background-repeat: no-repeat;
+  background-position: right 15px top 50%;
+  background-size: 20px auto;
+}
+
+.grupo-formulario select option {
+  background: #172554; 
+  color: #fff;
+}
+
+/* Feedback de Erro */
+.erro {
+  display: block;
+  color: var(--cor-erro);
+  font-size: 0.8rem;
+  margin-top: 5px;
+  min-height: 18px; 
+  font-weight: 400;
+}
+
+.aviso-taxas {
+    background-color: rgba(59, 130, 246, 0.1);
+    border-left: 5px solid var(--azul-claro);
+    padding: 12px;
+    margin-bottom: 25px;
+    border-radius: 8px;
+    color: var(--cor-texto-claro);
+    font-size: 0.9rem;
+    text-align: left;
+}
+
+.aviso-taxas i {
+    color: var(--azul-claro);
+    margin-right: 10px;
+}
+
+/* --- BOTÕES DE NAVEGAÇÃO --- */
+.botoes-nav {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 30px;
+}
+
+.botao-nav, .botao-premium {
+    padding: 14px 25px;
+    font-size: 1rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Botões de Voltar/Próximo */
+.botao-nav {
+    background: transparent;
+    color: var(--azul-claro);
+    border: 2px solid var(--azul-claro);
+    width: 48%;
+}
+
+.botao-nav:hover {
+    background: var(--azul-claro);
+    color: var(--cor-texto-claro);
+    box-shadow: 0 4px 10px rgba(59, 130, 246, 0.4);
+}
+
+/* Botão Principal/Finalizar */
+.botao-premium {
+  width: 100%; 
+  background: var(--azul-claro);
+  color: white;
+  box-shadow: 0 4px 15px rgba(59, 130, 246, 0.5);
+}
+
+.etapa[data-etapa="1"] .botoes-nav {
+    justify-content: flex-end; /* Apenas o botão Próximo */
+}
+
+.etapa[data-etapa="1"] .botao-nav,
+.etapa[data-etapa="3"] .botoes-nav > .anterior-passo {
+    width: auto; 
+}
+
+.botao-premium:hover {
+  background: #2563eb; 
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(59, 130, 246, 0.8);
+}
+
+
+/* --- FOOTER --- */
+.footer-detalhado {
+  background-color: #172554;
+  padding: 20px 50px;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 14px;
+  box-shadow: 0 -4px 10px var(--sombra-escura);
+}
+
+.links-footer {
+  margin-bottom: 10px;
+}
+
+.links-footer a {
+  color: var(--azul-claro);
+  font-size: 20px; 
+  margin: 0 10px;
+  transition: color 0.3s;
+}
+
+.links-footer a:hover {
+  color: #fff;
+}

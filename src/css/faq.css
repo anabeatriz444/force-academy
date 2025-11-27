@@ -1,0 +1,129 @@
+/* Variáveis para cores */
+:root {
+    --cor-fundo-principal: #121212; /* Preto escuro */
+    --cor-texto-principal: #FFFFFF; /* Branco */
+    --cor-azul-detalhe: #007BFF; /* Azul vibrante para detalhes */
+    --cor-cartao-fundo: #1E1E1E; /* Cinza escuro para os cartões */
+    --cor-hover-sombra: #0056b3; /* Azul mais escuro para o hover */
+}
+
+/* Estilização Geral */
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--cor-fundo-principal); /* Fundo Preto */
+    color: var(--cor-texto-principal);
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+
+/* Cabeçalho "Force Academy" */
+.cabecalho {
+    text-align: center;
+    padding: 30px 0;
+    background-color: var(--cor-cartao-fundo); 
+    border-bottom: 2px solid var(--cor-azul-detalhe);
+    margin-bottom: 40px;
+}
+.cabecalho .img{
+  width: 350px;
+}
+.cabecalho h1 {
+    margin: 0;
+    font-size: 2.5em;
+    color: var(--cor-azul-detalhe); /* Título em Azul */
+    text-transform: uppercase;
+    letter-spacing: 5px;
+}
+
+/* Container Principal e Título FAQ */
+.container-faq {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.container-faq h2 {
+    text-align: center;
+    color: var(--cor-azul-detalhe);
+    font-size: 2em;
+    margin-bottom: 40px;
+    text-transform: uppercase;
+}
+
+/* Layout em Grade para os Cartões */
+.grade-faq {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 colunas iguais */
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+/* Estilização do Cartão de Pergunta */
+.cartao-faq {
+    background-color: var(--cor-cartao-fundo);
+    padding: 20px 20px 10px 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    position: relative;
+    border: 1px solid var(--cor-cartao-fundo); /* Borda inicial invisível */
+    transition: all 0.3s ease; /* Transição suave para o hover */
+    overflow: hidden; /* Importante para que a barra lateral não vaze ao expandir */
+}
+
+/* Efeito de HOVER no Cartão */
+.cartao-faq:hover {
+    border-color: var(--cor-azul-detalhe); /* Borda azul ao passar o mouse */
+    background-color: #252525;
+    transform: translateY(-5px); /* Efeito sutil de levantar */
+}
+
+.cartao-faq h3 {
+    color: var(--cor-azul-detalhe); /* Título da pergunta em Azul */
+    margin-top: 0;
+    font-size: 1.15em;
+    padding-left: 15px; /* Espaço para a barra lateral */
+    border-left: 2px solid transparent; /* Para manter o alinhamento */
+}
+
+.cartao-faq p {
+    color: #CCCCCC;
+    font-size: 0.95em;
+    margin-bottom: 15px;
+}
+
+/* Traço Lateral Azul (barra-lateral) */
+.barra-lateral {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 8px; /* Largura do traço */
+    background-color: var(--cor-azul-detalhe);
+    border-top-left-radius: 8px;
+    border-bottom-left-radius: 8px;
+    
+    /* ANIMAÇÃO DO TRAÇO: "indo para baixo" */
+    height: 0; /* Altura inicial 0 */
+    transition: height 0.4s ease-out; /* Transição para a altura */
+}
+
+/* Efeito de HOVER no Traço (Barra) */
+.cartao-faq:hover .barra-lateral {
+    height: 100%; /* Faz a barra expandir verticalmente ao passar o mouse */
+}
+
+/* Link "saiba mais" */
+.link-mais {
+    color: var(--cor-azul-detalhe);
+    text-decoration: none;
+    font-weight: bold;
+    display: block;
+    margin-top: 10px;
+    transition: color 0.3s ease;
+    text-transform: uppercase;
+    font-size: 0.85em;
+}
+
+.link-mais:hover {
+    color: var(--cor-hover-sombra); /* Muda a cor no hover */
+}

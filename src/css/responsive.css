@@ -1,0 +1,514 @@
+/* ==========================================================
+   ARQUIVO RESPONSIVO CENTRAL
+   ========================================================== */
+
+/* -----------------------------------------------
+   BREAKPOINT: TELAS GRANDES (Max-width 1400px)
+   (Regras da videos.css)
+   ----------------------------------------------- */
+@media (max-width: 1400px) {
+
+     /* Cabeçalho (index.html) */
+    .cabecalho {
+        /* flex-direction: column; */
+        align-items: center;
+        padding: 15px;
+    }
+    .nav-links {
+        /* flex-direction: column; */
+        width: 100%;
+         /* (Revisar esta cor) */
+    }
+    .nav-links li {
+        text-align: center;
+         /* (Revisar esta cor) */
+    }
+    .nav-links a {
+        padding: 0;
+    }
+
+    /* Página de Vídeos */
+    .grade-videos {
+        grid-template-columns: repeat(3, 1fr); /* 3 COLUNAS */
+        gap: 20px;
+    }
+}
+
+/* -----------------------------------------------
+   BREAKPOINT: DESKTOPS (Max-width 1024px)
+   (Regras da localizacao.css e videos.css)
+   ----------------------------------------------- */
+@media (max-width: 1024px) {
+
+     /* Cabeçalho (index.html) */
+    .cabecalho {
+        /* flex-direction: column; */
+        align-items: center;
+        padding: 15px;
+    }
+
+    .cabecalho .logo{
+        display: flex;
+    }
+
+    .cabecalho .nav-links {
+        display: flex;
+        /* flex-direction: column; */
+        width: 100%;
+       
+    }
+    .cabecalho .nav-links li {
+        text-align: center;
+     
+    }
+    .cabecalho .nav-links a {
+        padding: 0;
+    }
+
+    /* Página de Localização */
+    .conteudo-localizacao {
+        flex-direction: column;
+        gap: 40px;
+    }
+
+    /* Página de Vídeos */
+    .grade-videos {
+        grid-template-columns: repeat(2, 1fr); /* 2 COLUNAS */
+        gap: 15px;
+    }
+}
+
+/* -----------------------------------------------
+   BREAKPOINT: TABLETS MAIORES (Max-width 1000px)
+   (Regras da avaliacao.css)
+   ----------------------------------------------- */
+@media (max-width: 1000px) {
+
+     /* Cabeçalho (index.html) */
+    .cabecalho {
+        /* flex-direction: column; */
+        align-items: center;
+        padding: 15px;
+    }
+    .nav-links {
+        /* flex-direction: column; */
+        width: 100%;
+       
+    }
+    .nav-links li {
+        text-align: center;
+        
+    }
+    .nav-links a {
+        padding: 0;
+    }
+
+    /* Página de Avaliação */
+    .layout-principal {
+        flex-direction: column;
+        height: auto;
+    }
+
+    .coluna-esquerda {
+        min-width: 0;
+        flex-basis: auto;
+        width: 100%;
+        box-shadow: none;
+        padding: 30px;
+        order: 1;
+    }
+
+    .coluna-direita {
+        flex-basis: auto;
+        padding: 30px;
+        order: 2;
+    }
+}
+
+/* -----------------------------------------------
+   BREAKPOINT: TABLETS (Max-width 980px)
+   (Regras da style.css - Sobre Nós)
+   ----------------------------------------------- */
+@media (max-width: 980px) {
+
+     /* Cabeçalho (index.html) */
+    .cabecalho {
+        /* flex-direction: column; */
+        align-items: center;
+        padding: 15px;
+    }
+
+    .cabecalho .logo{
+        display: flex;
+    }
+
+    .cabecalho .nav-links {
+        display: flex;
+        /* flex-direction: column; */
+        width: 100%;
+        
+    }
+    .cabecalho .nav-links li {
+        text-align: center;
+        
+    }
+    .cabecalho .nav-links a {
+        padding: 0;
+    }
+
+    /* Página Principal (Sobre Nós) */
+    .divulgar {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        background-color: #000;
+    }
+
+    .modelo {
+        width: 100%;
+        height: auto;
+    }
+
+    .caixa-texto {
+        align-items: center;
+        background-color: #000;
+    }
+}
+
+/* -----------------------------------------------
+   BREAKPOINT: TABLETS (Max-width 900px)
+   (Regras da pagamento.css e faq.css)
+   ----------------------------------------------- */
+@media (max-width: 900px) {
+
+     /* Cabeçalho (index.html) */
+    .cabecalho {
+        /* flex-direction: column; */
+        align-items: center;
+        padding: 15px;
+    }
+
+    .cabecalho .logo{
+        display: flex;
+    }
+
+    .cabecalho .nav-links {
+        display: flex;
+        /* flex-direction: column; */
+        width: 100%;
+        /* background-color: aqua;  */
+    }
+    .cabecalho .nav-links li {
+        text-align: center;
+        /* background-color: aqua;  */
+    }
+    .cabecalho .nav-links a {
+        padding: 0;
+    }
+
+    /* Página de Pagamento */
+    #form-pagamento {
+        grid-template-columns: 1fr; /* Coluna única */
+    }
+
+    /* Página de FAQ */
+    .grade-faq {
+        grid-template-columns: 1fr 1fr; /* 2 colunas */
+    }
+}
+
+/* -----------------------------------------------
+   BREAKPOINT: CELULARES GRANDES (Max-width 768px)
+   (Regras de MÚLTIPLOS arquivos)
+   ----------------------------------------------- */
+@media (max-width: 768px) {
+
+    /* --- GERAL (Cabeçalhos) --- */
+    
+    /* Cabeçalho (index.html) */
+   .cabecalho {
+        display: flex;
+        /* flex-direction: column; */
+        align-items: center;
+        padding: 15px;
+    }
+
+    .cabecalho .logo{
+        display: flex;
+    }
+
+    .cabecalho .nav-links {
+        display: flex;
+        /* flex-direction: column; */
+        width: 100%;
+        /* background-color: aqua;  */
+    }
+    .cabecalho .nav-links li {
+        text-align: center;
+        /* background-color: aqua;  */
+    }
+    .cabecalho .nav-links a {
+        padding: 0;
+    }
+
+    /* Cabeçalho (localizacao.html) */
+    /* (Seletor .cabecalho já declarado acima) */
+    .menu {
+        margin-top: 15px;
+    }
+    .menu a {
+        margin-left: 10px;
+        font-size: 13px;
+    }
+
+    /* Cabeçalho (matricula.html) */
+    .header-minimalista {
+        padding: 15px 20px;
+    }
+    .logo {
+        width: 100px;
+    }
+    .titulo-header {
+        font-size: 1.1rem;
+        letter-spacing: 2px;
+    }
+
+    /* --- PÁGINA PRINCIPAL (style.css) --- */
+    .principal {
+        display: flex;
+        flex-direction: column;
+    }
+    .principal .estrutura {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    .principal .estrutura .titulo {
+        font-size: 42px;
+        text-align: center;
+        margin: 0;
+        padding: 0;
+    }
+    .principal .estrutura .texto {
+        font-size: 20px;
+        text-align: center;
+        padding: 0;
+        max-width: 280px;
+    }
+    .principal .estrutura .seta {
+        margin-top: 300px;
+    }
+    .divulgar {
+        flex-direction: column;
+    }
+    .caixa-imagem,
+    .caixa-texto {
+        width: 100%;
+    }
+    .caixa-imagem {
+        margin-bottom: 20px;
+    }
+    .container,
+    .grade-plano,
+    .planos { /* Adicionado .planos da style.css */
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+    }
+    .footer-box {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 20px;
+    }
+    .social-coluna {
+        margin-bottom: 20px;
+    }
+    
+    /* --- PÁGINA LOJA (loja.css) --- */
+    /* (O grid de produtos já é responsivo por padrão) */
+    /* Ajusta header da loja */
+    header nav ul {
+      flex-direction: column;
+      gap: 10px;
+      align-items: center;
+      width: 100%;
+      margin-top: 15px;
+    }
+
+    /* --- PÁGINA AVALIAÇÃO e FAQ --- */
+    .container-resultados,
+    .grade-faq {
+        grid-template-columns: 1fr; /* Coluna única */
+    }
+    .cartao-resultado,
+    .cartao-faq {
+        max-width: 100%;
+        margin: 10px auto;
+    }
+
+    /* --- PÁGINA MATRÍCULA (matricula.css) --- */
+    .painel-glass {
+        padding: 30px 25px;
+    }
+    .progresso-stepper .step .label {
+        bottom: -40px;
+    }
+    .botoes-nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+    .botao-nav, .botao-premium {
+        width: 100% !important;
+    }
+    .formulario { /* Seletor genérico do responsive.css antigo */
+        width: 95%;
+        max-width: 100%;
+        padding: 20px;
+    }
+
+    /* --- PÁGINA LOCALIZAÇÃO (localizacao.css) --- */
+    .conteudo-localizacao {
+        padding: 30px 25px;
+    }
+    .caixa-mapa iframe {
+        height: 300px;
+    }
+    .botao-rota {
+        width: 100%;
+    }
+    
+    /* --- PÁGINA VÍDEOS (videos.css) --- */
+    .barra-pesquisa {
+        display: none; /* Oculta barra de pesquisa */
+    }
+    .menu-lateral {
+        transform: translateX(-100%);
+        width: 200px; /* Reduz a largura */
+    }
+    .menu-lateral.visivel {
+        transform: translateX(0);
+    }
+    .conteudo-principal {
+        margin-left: 0;
+        padding: 0 10px 10px 10px;
+        width: 100%;
+    }
+    .grade-videos {
+        grid-template-columns: 1fr; /* 1 COLUNA */
+        gap: 15px;
+    }
+    .icones-usuario i:nth-child(1) {
+        display: none;
+    }
+}
+
+/* -----------------------------------------------
+   BREAKPOINT: CELULARES (Max-width 600px)
+   (Regras da faq.css)
+   ----------------------------------------------- */
+@media (max-width: 600px) {
+
+    .cabecalho {
+        display: flex;
+        /* flex-direction: column; */
+        align-items: center;
+        padding: 15px;
+    }
+
+    .cabecalho .logo{
+        display: flex;
+    }
+
+    .cabecalho .nav-links {
+       flex-direction: row;
+        /* flex-direction: column; */
+        max-width: 550px;
+        flex-wrap: wrap;
+        justify-content: center;
+       
+    }
+    .cabecalho .nav-links li {
+        text-align: center;
+        
+    }
+    .cabecalho .nav-links a {
+        padding: 0;
+    }
+
+    /* Página de FAQ */
+    /* (A regra de 1 coluna já foi aplicada em 768px,
+       mas mantemos esta caso 768px seja ajustado no futuro) */
+    .grade-faq {
+        grid-template-columns: 1fr; /* 1 coluna */
+    }
+}
+
+/* --------------------------------------------
+   BREAKPOINT: CELULARES PEQUENOS (Max-width 480px)
+   (Regras de MÚLTIPLOS arquivos)
+   -------------------------------------------- */
+@media (max-width: 480px) {
+
+    .cabecalho {
+        flex-direction: column;
+        align-items: center;
+        padding: 15px;
+    }
+
+    .cabecalho .logo{
+        display: flex;
+    }
+
+    .cabecalho .nav-links li {
+        text-align: center;
+       
+    }
+    .cabecalho .nav-links a {
+        padding: 0;
+    }
+
+    /* --- PÁGINA PRINCIPAL (style.css) --- */
+    h1.titulo,
+    h2.texto,
+    h1.titulo2 {
+        font-size: 1.5em;
+        line-height: 1.2;
+    }
+
+    /* --- PÁGINA LOJA (loja.css) --- */
+    /* Ajusta o carrinho para não transbordar a tela */
+    #cart-sidebar {
+      width: 95%;
+    }
+
+    /* --- PÁGINA PAGAMENTO (pagamento.css) --- */
+    .opcoes-pagamento {
+        flex-direction: column; /* Botões empilhados */
+    }
+    .form-grupo-inline {
+        flex-direction: column; /* Inputs empilhados */
+        gap: 0;
+    }
+    .campos-duplos { /* Seletor do responsive.css antigo */
+        flex-direction: column;
+    }
+    .campos-duplos .campo {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+    .cabecalho-pag { /* Seletor do responsive.css antigo */
+        padding: 10px;
+    }
+    
+    /* --- PÁGINA MATRÍCULA (matricula.css) --- */
+    .container-principal { /* Seletor do responsive.css antigo */
+        padding: 10px;
+    }
+
+    /* --- PÁGINA AVALIAÇÃO (avaliacao.css) --- */
+    .cabecalho .marca { /* Seletor do responsive.css antigo */
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+}
